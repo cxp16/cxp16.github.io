@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — Dismissed With Prejudice · Conrad H. Krueger</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/site.css" />
+  <style>
+    .e404 { min-height: 100dvh; display: grid; place-items: center; text-align: center; padding: 40px 20px; background: radial-gradient(ellipse at 50% 30%, rgba(255,90,78,.15), transparent 60%); }
+    .e404 .code { font-family: var(--display); font-size: clamp(120px, 30vw, 260px); line-height: .85; color: transparent; -webkit-text-stroke: 3px var(--red); }
+    .e404 .stamp { display: inline-block; font-family: var(--display); font-size: clamp(26px, 6vw, 44px); color: var(--red); border: 4px solid var(--red); padding: 4px 16px; transform: rotate(-6deg); margin: 18px 0 22px; letter-spacing: 1px; }
+    .e404 p { color: var(--muted); max-width: 480px; margin: 0 auto 10px; }
+    .e404 .docket { font-family: var(--mono); font-size: 12px; color: #5c6660; margin-top: 18px; }
+    .e404 .found { color: var(--yellow); font-weight: 700; min-height: 24px; }
+  </style>
+</head>
+<body>
+  <main class="e404">
+    <div>
+      <div class="code" aria-hidden="true">404</div>
+      <div class="stamp">DISMISSED WITH PREJUDICE</div>
+      <h1 style="font-size:28px;text-transform:none;font-family:Inter,sans-serif;font-weight:800;margin-bottom:12px">This page does not exist.</h1>
+      <p>The court has reviewed your request for this URL and found it frivolous. It cannot be refiled. Opposing counsel (a server in a data center) is smug about it.</p>
+      <p class="found" id="found" role="status"></p>
+      <div class="cta" style="justify-content:center;margin-top:24px">
+        <a class="btn btn-primary" href="/">Appeal to the homepage</a>
+      </div>
+      <p class="docket" id="docket"></p>
+    </div>
+  </main>
+  <script type="module">
+    import { createProgress, safeStorage } from '/assets/js/progress.js';
+    import { EGGS, ACHIEVEMENTS } from '/assets/js/secrets-data.js';
+    const { storage } = safeStorage();
+    const p = createProgress({ storage, eggs: EGGS, achievements: ACHIEVEMENTS });
+    const first = p.find('prejudice');
+    document.getElementById('found').textContent = first
+      ? `🥚 Secret found: Dismissed With Prejudice (${p.foundCount()} / ${EGGS.length})`
+      : 'You\'ve been dismissed here before. Repeat offender.';
+    document.getElementById('docket').textContent = `Case No. 404-${location.pathname.replace(/[^a-z0-9]/gi, '').slice(0, 12).toUpperCase() || 'NOTHING'} · Filed ${new Date().toLocaleDateString()}`;
+  </script>
+</body>
+</html>

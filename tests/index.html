@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex" />
+  <title>CHK tests</title>
+  <style>
+    body { font: 14px/1.5 ui-monospace, Menlo, monospace; background: #0b0d0c; color: #f2f4f1; padding: 24px; }
+    .pass { color: #2aa266; } .fail { color: #ff5a4e; } h1 { font-size: 18px; }
+  </style>
+</head>
+<body>
+  <h1 id="summary">Running…</h1>
+  <ol id="out"></ol>
+  <script type="module">
+    import { tests } from './progress.test.js';
+    const out = document.getElementById('out');
+    let pass = 0, fail = 0;
+    for (const t of tests) {
+      const li = document.createElement('li');
+      try { await t.fn(); li.className = 'pass'; li.textContent = `✔ ${t.name}`; pass++; }
+      catch (e) { li.className = 'fail'; li.textContent = `✘ ${t.name}: ${e.message}`; fail++; }
+      out.append(li);
+    }
+    const s = document.getElementById('summary');
+    s.textContent = `${pass} passed, ${fail} failed`;
+    s.className = fail ? 'fail' : 'pass';
+    window.__testResult = { pass, fail };
+  </script>
+</body>
+</html>
